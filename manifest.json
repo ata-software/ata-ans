@@ -1,0 +1,19 @@
+{
+  "name": "الساحر",
+  "short_name": "الساحر",
+  "description": "Kurgusal mistik korku deneyimi",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#100b0f",
+  "theme_color": "#100b0f",
+  "icons": [
+    {
+      "src": "logo.png?v=62",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

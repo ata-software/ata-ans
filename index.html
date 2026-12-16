@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>الساحر</title>
+    <meta name="description" content="الساحر – Kurgusal mistik korku deneyimi">
+
+    <!-- Apple Web App & PWA Meta Tags -->
+    <link rel="manifest" href="manifest.json?v=62">
+    <link rel="icon" type="image/png" href="logo.png?v=62">
+    <link rel="apple-touch-icon" href="logo.png?v=62">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="الساحر">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="application-name" content="الساحر">
+    <meta name="theme-color" content="#100b0f" id="metaThemeColor">
+
+    <!-- Google Fonts: Inter as high-fidelity fallback for SF Pro -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css?v=62">
+    <!-- α1Q v19.5: restore the lock before the chat is painted. -->
+    <script>
+        try {
+            const key = "ata_ans_a1q_lock_v1";
+            if (localStorage.getItem(key) === null &&
+                localStorage.getItem("ata_kurt_kapani_lock_v1") === "locked") {
+                localStorage.setItem(key, "locked");
+            }
+            if (localStorage.getItem(key) === "locked") {
+                document.documentElement.classList.add("security-locked-boot");
+            }
+        } catch (e) { }
+    </script>
+    <link rel="stylesheet" href="a1Q/style.css?v=19.5.1">
+</head>
+
+<body>
+    <!-- Background wallpaper & ambient glows -->
+    <div class="ios-ambient-layer" aria-hidden="true"></div>
+
+    <!-- Desktop Frame Container (Adapts on Mobile to Fullscreen) -->
+    <div class="device-wrapper full-mode" id="deviceWrapper">
+        <div class="iphone-frame" id="iphoneFrame">
+            <!-- Independent rotating bands of the original wallpaper. No pixels are altered. -->
+            <svg class="mystic-wallpaper" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 736 945"
+                preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+                <defs>
+                    <filter id="sigil-cutout" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
+                        <feColorMatrix type="matrix"
+                            values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -0.2126 -0.7152 -0.0722 0 1" />
+                    </filter>
+                    <image id="mysticWallSource" href="arkaplan.webp" width="736" height="945"
+                        preserveAspectRatio="none" />
+                    <clipPath id="mysticOuterBand" clipPathUnits="userSpaceOnUse">
+                        <path clip-rule="evenodd"
+                            d="M 64,442 A 309,309 0 1 0 682,442 A 309,309 0 1 0 64,442 Z M 120,442 A 253,253 0 1 0 626,442 A 253,253 0 1 0 120,442 Z" />
+                    </clipPath>
+                    <clipPath id="mysticLetterBand" clipPathUnits="userSpaceOnUse">
+                        <path clip-rule="evenodd"
+                            d="M 120,442 A 253,253 0 1 0 626,442 A 253,253 0 1 0 120,442 Z M 158,442 A 215,215 0 1 0 588,442 A 215,215 0 1 0 158,442 Z" />
+                    </clipPath>
+                    <clipPath id="mysticStarDisc" clipPathUnits="userSpaceOnUse">
+                        <circle cx="372.5" cy="441.5" r="178" />
+                    </clipPath>
+                </defs>
+                <use href="#mysticWallSource" />
+                <g clip-path="url(#mysticOuterBand)">
+                    <g transform="translate(373 442)">
+                        <g class="mystic-wall-turn mystic-turn-outer">
+                            <use href="#mysticWallSource" x="-373" y="-442" />
+                        </g>
+                    </g>
+                </g>
+                <g clip-path="url(#mysticLetterBand)">
+                    <g transform="translate(373 442)">
+                        <g class="mystic-wall-turn mystic-turn-letters">
+                            <use href="#mysticWallSource" x="-373" y="-442" />
+                        </g>
+                    </g>
+                </g>
+                <g clip-path="url(#mysticStarDisc)">
+                    <g transform="translate(372.5 441.5)">
+                        <g class="mystic-wall-turn mystic-turn-star">
+                            <use href="#mysticWallSource" x="-372.5" y="-441.5" />
+                        </g>
+                    </g>
+                </g>
+            </svg>
+            <!-- Hardware Details for Desktop View -->
+            <div class="iphone-notch" id="dynamicIsland">
+                <div class="notch-sensor"></div>
+                <div class="notch-camera"></div>
+            </div>
+
+            <!-- iOS Status Bar -->
+            <header class="ios-status-bar" id="statusBar">
+                <div class="status-time" id="statusClock">09:41</div>
+                <div class="status-icons">
+                    <!-- Cellular Signal -->
+                    <svg class="status-icon cellular-icon" viewBox="0 0 17 12" fill="currentColor" aria-label="Şebeke">
+                        <rect x="0" y="8" width="3" height="4" rx="0.5"></rect>
+                        <rect x="4.5" y="6" width="3" height="6" rx="0.5"></rect>
+                        <rect x="9" y="3" width="3" height="9" rx="0.5"></rect>
+                        <rect x="13.5" y="0" width="3" height="12" rx="0.5"></rect>
+                    </svg>
+                    <!-- Wi-Fi (Apple SF Symbols style) -->
+                    <svg class="status-icon wifi-icon" viewBox="0 0 16 12" fill="none" aria-label="Wi-Fi">
+                        <path d="M1.5 3.5C5.1 0.7 10.9 0.7 14.5 3.5" stroke="currentColor" stroke-width="1.6"
+                            stroke-linecap="round" />
+                        <path d="M4.2 6.5C6.3 4.8 9.7 4.8 11.8 6.5" stroke="currentColor" stroke-width="1.6"
+                            stroke-linecap="round" />
+                        <circle cx="8" cy="10" r="1.3" fill="currentColor" />
+                    </svg>
+                    <!-- Battery (Without percentage text) -->
+                    <div class="battery-indicator" aria-label="Pil">
+                        <div class="battery-level" id="batteryLevelBar"></div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- iOS App Container -->
+            <div class="ios-app-viewport">
+                <!-- Navigation Bar -->
+                <nav class="ios-nav-bar" id="iosNavBar">
+                    <div class="nav-left">
+                        <button class="nav-btn" id="settingsBtn" aria-label="Ayarlar" title="Ayarlar">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="3"></circle>
+                                <path
+                                    d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z">
+                                </path>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <div class="nav-center">
+                        <div class="nav-title-group">
+                            <h1 class="nav-title">الساحر</h1>
+                            <span class="nav-subtitle">
+                                <span class="online-indicator"></span> Çevrimiçi
+                            </span>
+                        </div>
+                        <div class="nav-avatar-wrap">
+                            <div class="nav-avatar">
+                                <img src="buyu.webp" alt="Tılsım amblemi" class="avatar-img">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="nav-right">
+                        <button class="nav-btn" id="infoBtn" aria-label="Hakkında" title="Hakkında">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <line x1="12" y1="16" x2="12" y2="12"></line>
+                                <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                            </svg>
+                        </button>
+                    </div>
+                </nav>
+
+                <!-- Chat Scrollable Body -->
+                <main class="chat-viewport" id="chatViewport">
+                    <div class="chat-content" id="chatContent">
+                        <!-- Date / System Pill -->
+                        <div class="message-date-separator">
+                            <span id="chatDatePill">Bugün</span>
+                        </div>
+
+                        <!-- Welcome Intro Banner -->
+                        <div class="welcome-card" id="welcomeCard">
+                            <div class="welcome-icon">
+                                <img src="buyu.webp" alt="Tılsım amblemi" class="avatar-img">
+                            </div>
+                            <h2 class="welcome-title">الساحر</h2>
+                            <p class="welcome-text"> Dikkat! Sorunun Cevabı İçin Nas'ı Doğru Yaz... </p>
+                        </div>
+
+                        <!-- Message Bubbles will be dynamically added here -->
+                        <div class="messages-stream" id="messagesStream"></div>
+
+                        <!-- Typing Indicator Bubble (Hidden by default) -->
+                        <div class="typing-bubble-wrap" id="typingBubbleWrap" style="display: none;">
+                            <div class="chat-bubble ata-bubble typing-bubble">
+                                <div class="typing-dots">
+                                    <span class="dot"></span>
+                                    <span class="dot"></span>
+                                    <span class="dot"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </main>
+
+                <!-- Composer / iMessage Bottom Bar (Soru & Rica Dual Input) -->
+                <footer class="ios-composer" id="iosComposer">
+                    <div class="composer-card">
+                        <!-- Soru (Question) Row -->
+                        <div class="composer-row">
+                            <span class="composer-label">Soru</span>
+                            <input type="text" id="questionInput" class="composer-input" placeholder="Sorunu yaz..."
+                                autocomplete="off" autocorrect="off" autocapitalize="sentences" spellcheck="false">
+                        </div>
+
+                        <div class="composer-divider"></div>
+
+                        <!-- Rica (Petition) Row -->
+                        <div class="composer-row">
+                            <span class="composer-label">Nas</span>
+                            <input type="text" id="petitionInput" class="composer-input"
+                                placeholder="Kul euzü birabbin nas" autocomplete="off" autocorrect="off"
+                                autocapitalize="sentences" spellcheck="false">
+
+                            <!-- Apple Send Arrow Button -->
+                            <button class="send-btn" id="sendBtn" aria-label="Gönder" disabled>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="12" y1="19" x2="12" y2="5"></line>
+                                    <polyline points="5 12 12 5 19 12"></polyline>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Home Indicator bar (iOS) -->
+                    <div class="home-indicator" aria-hidden="true"></div>
+                </footer>
+            </div>
+        </div>
+
+        <!-- Desktop Controls (View Mode Switcher) -->
+        <div class="desktop-dock" id="desktopDock">
+            <button class="dock-btn" id="dockFrameToggle" title="Görünümü Değiştir">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="5" y="2" width="14" height="20" rx="3"></rect>
+                    <line x1="12" y1="18" x2="12" y2="18.01"></line>
+                </svg>
+                <span id="dockModeText">Tam Ekran</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- iOS Settings Sheet / Modal -->
+    <div class="ios-modal-overlay" id="settingsModal" aria-hidden="true">
+        <div class="ios-sheet" role="dialog" aria-labelledby="settingsModalTitle">
+            <div class="sheet-grabber"></div>
+            <div class="sheet-header">
+                <button class="sheet-header-btn invisible">Geri</button>
+                <h3 class="sheet-title" id="settingsModalTitle">Ayarlar</h3>
+                <button class="sheet-header-btn primary-action" id="closeSettingsBtn">Bitti</button>
+            </div>
+            <div class="sheet-body">
+                <!-- Group 1: Appearance -->
+                <div class="ios-group">
+                    <div class="ios-group-title">GÖRÜNÜM</div>
+                    <div class="ios-cell">
+                        <div class="cell-label">Tema</div>
+                        <div class="segmented-control" id="themeSegmented">
+                            <button class="seg-btn active" data-value="light">Şafak</button>
+                            <button class="seg-btn" data-value="dark">Alaca</button>
+                            <button class="seg-btn" data-value="kurt">Kanlı Ay</button>
+                        </div>
+                    </div>
+                    <div class="ios-cell">
+                        <div class="cell-label">Ekran Modu</div>
+                        <div class="segmented-control" id="screenModeSegmented">
+                            <button class="seg-btn" data-mode="frame">Çerçeve</button>
+                            <button class="seg-btn active" data-mode="full">Tam Ekran</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Group 2: Preferences -->
+                <div class="ios-group">
+                    <div class="ios-group-title">TERCİHLER</div>
+                    <div class="ios-cell">
+                        <div class="cell-label">Ses Efektleri</div>
+                        <label class="ios-switch">
+                            <input type="checkbox" id="soundToggle" checked>
+                            <span class="switch-track"></span>
+                        </label>
+                    </div>
+                    <div class="ios-cell">
+                        <div class="cell-label">Animasyonlar</div>
+                        <label class="ios-switch">
+                            <input type="checkbox" id="animToggle" checked>
+                            <span class="switch-track"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Group 3: Actions -->
+                <div class="ios-group">
+                    <div class="ios-group-title">SOHBET GEÇMİŞİ</div>
+                    <button class="ios-cell action-cell destructive" id="clearChatBtn">
+                        <span class="cell-label">Sohbet Geçmişini Temizle</span>
+                    </button>
+                </div>
+
+                <!-- App Version Footnote -->
+                <div class="ios-footnote">
+                    <span>الساحر • v752.5</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- iOS Info Sheet / Modal -->
+    <div class="ios-modal-overlay" id="infoModal" aria-hidden="true">
+        <div class="ios-sheet" role="dialog" aria-labelledby="infoModalTitle">
+            <div class="sheet-grabber"></div>
+            <div class="sheet-header">
+                <button class="sheet-header-btn invisible">Geri</button>
+                <h3 class="sheet-title" id="infoModalTitle">الساحر Hakkında</h3>
+                <button class="sheet-header-btn primary-action" id="closeInfoBtn">Bitti</button>
+            </div>
+            <div class="sheet-body">
+                <div class="info-hero">
+                    <div class="info-logo-badge">
+                        <img src="buyu.webp" alt="Tılsım amblemi" class="avatar-img">
+                    </div>
+                    <h4 class="info-app-name">الساحر</h4>
+                    <p class="info-app-tagline">Mistik korku deneyimi</p>
+                </div>
+
+                <div class="ios-group">
+                    <div class="ios-group-title">NASIL KULLANILIR?</div>
+                    <div class="ios-cell text-cell">
+                        <p>
+                            Sorunu yaz ve ricada bulun. Büyücü senin gördüğünü görür, işittiğini işitir. Gizemli
+                            cevaplarla karşılaşabilirsin.
+                            Dikkat: Karanlık hikâyeler rahatsız edici olabilir.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="ios-footnote">
+                    <span class="footnote-blue">الساحر • v752.5</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- iOS Alert Controller (Standard Native iOS Alert) -->
+    <div class="ios-alert-overlay" id="iosAlert" aria-hidden="true">
+        <div class="ios-alert-box" role="alertdialog">
+            <div class="alert-content">
+                <h4 class="alert-title" id="alertTitle">Uyarı</h4>
+                <p class="alert-message" id="alertMessage">Lütfen önce bir soru yazın.</p>
+            </div>
+            <div class="alert-actions">
+                <button class="alert-btn default" id="alertOkBtn">Tamam</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="mysticIntro" class="mystic-intro" hidden aria-hidden="true">
+        <section class="mystic-intro-card" role="dialog" aria-modal="true" aria-labelledby="mysticIntroTitle">
+            <div class="mystic-intro-portrait"><img src="deccal.webp" alt="Deccal" fetchpriority="high"></div>
+            <h2 id="mysticIntroTitle">DİKKAT!</h2>
+            <p>Ruhunu Satmışların Mobilden Büyüler İle Doğruyu Görmesini Sağlar,</p>
+            <p>Ruhunu Satmışların Gördüğünü Görür İşittiğini İşitir.</p>
+            <p>Fazla Kullanımı Zararlıdır, Rüyalarınız Kabuslara dönebilir...</p>
+            <button id="mysticAccept" class="mystic-accept" type="button" disabled>Tamam <span
+                    id="mysticSeconds">(3)</span></button>
+        </section>
+    </div>
+
+    <!-- α1Q v19.5: 3 saniyelik sayaç, Magma Hexa Shield ve PIN -->
+    <!-- Avatar halka animasyonu için dalgalanma filtresi -->
+    <svg style="position: absolute; width: 0; height: 0; overflow: hidden; pointer-events: none;" aria-hidden="true">
+        <defs>
+            <filter id="avatarRingRipple" x="-60%" y="-60%" width="220%" height="220%">
+                <feTurbulence type="fractalNoise" baseFrequency="0.04 0.08" numOctaves="4" seed="14" result="noise">
+                    <animate id="a1qRingRippleAnimation" attributeName="baseFrequency" begin="indefinite" dur="1.6s"
+                        values="0.035 0.07; 0.055 0.11; 0.04 0.08; 0.035 0.07" repeatCount="indefinite" />
+                </feTurbulence>
+                <feDisplacementMap in="SourceGraphic" in2="noise" scale="22" xChannelSelector="R"
+                    yChannelSelector="G" />
+            </filter>
+        </defs>
+    </svg>
+    <!-- 1. Security Countdown Overlay (3s Countdown) -->
+    <div class="countdown-overlay" id="countdownOverlay" aria-hidden="true">
+        <div class="countdown-box">
+            <h3 class="countdown-title">GÜVENLİK İHLALİ</h3>
+            <p class="countdown-desc">Yetkisiz erişim girişimi tespit edildi.<br><span
+                    class="countdown-highlight-red">α1Q
+                    Güvenlik Duvarı</span> devreye giriyor...</p>
+            <div class="countdown-number" id="countdownNumber">3</div>
+            <div class="countdown-progress-track">
+                <div class="countdown-progress-bar" id="countdownProgressBar"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. α1Q v19.5 (Fullscreen Security Lockout) -->
+    <div class="security-lock-overlay" id="securityLockOverlay" aria-hidden="true">
+        <canvas id="hexaShieldCanvas" class="hexa-shield-canvas" aria-hidden="true"></canvas>
+        <div class="security-lock-container">
+            <div class="security-hero">
+                <div class="security-avatar-frame">
+                    <!-- Hareketli lav avatar halkası -->
+                    <div class="avatar-ring-aura" aria-hidden="true">
+                        <div class="avatar-ring-core"></div>
+                        <div class="avatar-ring-layer flame-a"><span class="ring-vein"
+                                style="--vein-angle:12deg"></span><span class="ring-vein"
+                                style="--vein-angle:106deg"></span><span class="ring-vein"
+                                style="--vein-angle:241deg"></span></div>
+                        <div class="avatar-ring-layer flame-b"><span class="ring-vein"
+                                style="--vein-angle:53deg"></span><span class="ring-vein"
+                                style="--vein-angle:173deg"></span><span class="ring-vein"
+                                style="--vein-angle:307deg"></span></div>
+                        <div class="avatar-ring-layer flame-c"><span class="ring-vein"
+                                style="--vein-angle:29deg"></span><span class="ring-vein"
+                                style="--vein-angle:149deg"></span><span class="ring-vein"
+                                style="--vein-angle:268deg"></span></div>
+                        <div class="avatar-ring-sparks">
+                            <span class="ring-spark rs-1"></span>
+                            <span class="ring-spark rs-2"></span>
+                            <span class="ring-spark rs-3"></span>
+                            <span class="ring-spark rs-4"></span>
+                            <span class="ring-spark rs-5"></span>
+                            <span class="ring-spark rs-6"></span>
+                            <span class="ring-spark rs-7"></span>
+                            <span class="ring-spark rs-8"></span>
+                        </div>
+                    </div>
+                    <div class="security-avatar-crop">
+                        <img src="a1Q/avatar.png?v=19.5.1" alt="α1Q" class="security-avatar-img" loading="eager"
+                            decoding="async">
+                    </div>
+                    <div class="security-lock-badge">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4" stroke="currentColor" stroke-width="2" fill="none">
+                            </path>
+                        </svg>
+                    </div>
+                </div>
+                <button type="button" class="security-status-chip" id="pinUnlockTrigger"
+                    aria-label="Şifre ekranını açmak için iki kez dokun" aria-haspopup="dialog" aria-expanded="false">
+                    <span class="pulse-dot" aria-hidden="true"></span><span class="chip-brand">α1Q</span><span
+                        class="chip-version">v19.5</span>
+                </button>
+            </div>
+
+            <div class="hexa-shield-stage" id="hexaShieldAnchor" aria-hidden="true"></div>
+
+            <div class="security-footer">
+                <span class="footer-brand">α1Q</span>
+                <span class="footer-caption">Güvenlik Protokolü</span>
+                <span class="footer-version">v19.5</span>
+            </div>
+        </div>
+
+        <div class="pin-overlay" id="pinOverlay" hidden>
+            <section class="pin-card" role="dialog" aria-modal="true" aria-labelledby="pinTitle">
+                <div class="pin-card-top">
+                    <div class="pin-lock-emblem" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="5" y="10" width="14" height="11" rx="3"></rect>
+                            <path d="M8 10V7a4 4 0 0 1 8 0v3"></path>
+                            <path d="M12 14v3"></path>
+                        </svg>
+                    </div>
+                    <button type="button" class="pin-close" id="pinClose" aria-label="Kapat">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                            stroke-linecap="round" aria-hidden="true">
+                            <path d="m7 7 10 10M17 7 7 17"></path>
+                        </svg>
+                    </button>
+                </div>
+                <h2 id="pinTitle">Şifreyi girin</h2>
+                <form id="pinForm" novalidate>
+                    <label class="pin-label" for="pinInput">Güvenlik şifresi</label>
+                    <input id="pinInput" class="pin-field" type="password" inputmode="text" maxlength="128"
+                        autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="•••••"
+                        aria-describedby="pinError" required>
+                    <p class="pin-error" id="pinError" role="alert" aria-live="polite"></p>
+                    <button type="submit" class="pin-submit" id="pinSubmit">Kilidi Aç</button>
+                </form>
+            </section>
+        </div>
+    </div>
+
+    <script src="a1Q/app.js?v=19.5.1"></script>
+    <script src="a1Q/hexa-gpu.js"></script>
+    <script src="a1Q/hexa-shield.js"></script>
+
+    <script src="app.js?v=64"></script>
+    <script src="wallpaper.js?v=63"></script>
+    <script src="sigil.js?v=62"></script>
+</body>
+
+</html>
